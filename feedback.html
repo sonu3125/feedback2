@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Feedback Form</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    padding: 20px;
+  }
+  .container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: auto;
+  }
+  h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+  }
+  input[type="text"],
+  input[type="email"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box; /* Ensures padding doesn't increase width */
+  }
+  textarea {
+    resize: vertical; /* Allows vertical resizing of textarea */
+    min-height: 100px;
+  }
+  .radio-group label {
+    display: inline-block;
+    margin-right: 15px;
+    font-weight: normal;
+  }
+  input[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    float: right;
+  }
+  input[type="submit"]:hover {
+    background-color: #45a049;
+  }
+  .clearfix::after {
+    content: "";
+    clear: both;
+    display: table;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Student Feedback Form</h2>
+  <form action="/submit_feedback" method="post">
+    <label for="studentName">Student Name:</label>
+    <input type="text" id="studentName" name="studentName" required>
+
+    <label for="studentEmail">Student Email:</label>
+    <input type="email" id="studentEmail" name="studentEmail" required>
+
+    <label>Rate the Institute:</label>
+    <div class="radio-group">
+      <input type="radio" id="ratePoor" name="instituteRating" value="Poor">
+      <label for="ratePoor">Poor</label>
+      <input type="radio" id="rateGood" name="instituteRating" value="Good">
+      <label for="rateGood">Good</label>
+      <input type="radio" id="rateExcellent" name="instituteRating" value="Excellent">
+      <label for="rateExcellent">Excellent</label>
+    </div>
+    <br>
+
+    <label for="suggestion">Suggestions for Improvement:</label>
+    <textarea id="suggestion" name="suggestion" placeholder="Enter your suggestions here..."></textarea>
+
+    <div class="clearfix">
+      <input type="submit" value="Submit Feedback">
+    </div>
+  </form>
+</div>
+
+</body>
+</html>
